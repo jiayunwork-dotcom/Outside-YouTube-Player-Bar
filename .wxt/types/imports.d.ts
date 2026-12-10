@@ -4,7 +4,7 @@ declare global {
   const ContentScriptContext: typeof import('wxt/utils/content-script-context')['ContentScriptContext']
   const InvalidMatchPattern: typeof import('wxt/utils/match-patterns')['InvalidMatchPattern']
   const MatchPattern: typeof import('wxt/utils/match-patterns')['MatchPattern']
-  const YOUTUBE_MATCHES: typeof import('/Users/1natsu/ghq/github.com/1natsu172/Outside-YouTube-Player-Bar/src/utils/constants')['YOUTUBE_MATCHES']
+  const YOUTUBE_MATCHES: typeof import('/workspace/src/utils/constants')['YOUTUBE_MATCHES']
   const browser: typeof import('wxt/browser')['browser']
   const createIframeUi: typeof import('wxt/utils/content-script-ui/iframe')['createIframeUi']
   const createIntegratedUi: typeof import('wxt/utils/content-script-ui/integrated')['createIntegratedUi']
@@ -16,9 +16,9 @@ declare global {
   const defineWxtPlugin: typeof import('wxt/utils/define-wxt-plugin')['defineWxtPlugin']
   const fakeBrowser: typeof import('wxt/testing')['fakeBrowser']
   const injectScript: typeof import('wxt/utils/inject-script')['injectScript']
-  const logger: typeof import('/Users/1natsu/ghq/github.com/1natsu172/Outside-YouTube-Player-Bar/src/utils/logger')['logger']
-  const reCreateLoggerInstance: typeof import('/Users/1natsu/ghq/github.com/1natsu172/Outside-YouTube-Player-Bar/src/utils/logger')['reCreateLoggerInstance']
-  const setupOYPBGlobal: typeof import('/Users/1natsu/ghq/github.com/1natsu172/Outside-YouTube-Player-Bar/src/utils/constants')['setupOYPBGlobal']
+  const logger: typeof import('/workspace/src/utils/logger')['logger']
+  const reCreateLoggerInstance: typeof import('/workspace/src/utils/logger')['reCreateLoggerInstance']
+  const setupOYPBGlobal: typeof import('/workspace/src/utils/constants')['setupOYPBGlobal']
   const storage: typeof import('wxt/utils/storage')['storage']
   const useAppConfig: typeof import('wxt/utils/app-config')['useAppConfig']
 }
@@ -52,9 +52,9 @@ declare global {
   export type { ScriptPublicPath, InjectScriptOptions } from 'wxt/utils/inject-script'
   import('wxt/utils/inject-script')
   // @ts-ignore
-  export type { Logger } from '/Users/1natsu/ghq/github.com/1natsu172/Outside-YouTube-Player-Bar/src/utils/logger'
-  import('/Users/1natsu/ghq/github.com/1natsu172/Outside-YouTube-Player-Bar/src/utils/logger')
+  export type { Logger } from '/workspace/src/utils/logger'
+  import('/workspace/src/utils/logger')
   // @ts-ignore
-  export type { ValueOf, NestedValueOf, NonUndefined, IterableElement, SetOptional } from '/Users/1natsu/ghq/github.com/1natsu172/Outside-YouTube-Player-Bar/src/utils/typeUtils'
-  import('/Users/1natsu/ghq/github.com/1natsu172/Outside-YouTube-Player-Bar/src/utils/typeUtils')
+  export type { ValueOf, NestedValueOf, NonUndefined, IterableElement, SetOptional } from '/workspace/src/utils/typeUtils'
+  import('/workspace/src/utils/typeUtils')
 }
