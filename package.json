@@ -37,7 +37,8 @@
 		"delivery:chrome": "wxt submit --chrome-zip .output/*-$npm_package_version-chrome.zip",
 		"delivery:firefox": "wxt submit --firefox-zip .output/*-$npm_package_version-firefox.zip --firefox-sources-zip .output/*-$npm_package_version-sources.zip",
 		"delivery:edge": "wxt submit --edge-zip .output/*-$npm_package_version-edge.zip",
-		"knip": "knip"
+		"knip": "knip",
+		"verify:package": "node scripts/verify-packaging.mjs"
 	},
 	"devDependencies": {
 		"@biomejs/biome": "2.5.15",
