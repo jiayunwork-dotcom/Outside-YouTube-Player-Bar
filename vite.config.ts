@@ -11,6 +11,50 @@ import type { ConfigEnv as WxtConfigEnv, WxtViteConfig } from "wxt";
 
 export const noExternal = ["@webext-core/storage", "@webext-core/messaging"];
 
+/**
+ * Read a KEY=VALUE .env file without third-party dependencies. Blank lines and
+ * `#` comments are ignored; surrounding quotes are stripped. A missing file
+ * yields an empty record so optional local env files never break the build.
+ */
+const readDotEnvFile = (filePath: string): Record<string, string> => {
+	let content: string;
+	try {
+		content = readFileSync(filePath, "utf8");
+	} catch {
+		return {};
+	}
+	const parsed: Record<string, string> = {};
+	for (const rawLine of content.split(/\r?\n/)) {
+		const line = rawLine.trim();
+		if (!line || line.startsWith("#")) continue;
+		const separator = line.indexOf("=");
+		if (separator === -1) continue;
+		const key = line.slice(0, separator).trim();
+		let value = line.slice(separator + 1).trim();
+		if (
+			(value.startsWith('"') && value.endsWith('"')) ||
+			(value.startsWith("'") && value.endsWith("'"))
+		) {
+			value = value.slice(1, -1);
+		}
+		parsed[key] = value;
+	}
+	return parsed;
+};
+
+/**
+ * Resolve a local-only diagnostics flag the same way the Vite/WXT dotenv chain
+ * does: `.env.<mode>` then `.env.<mode>.local`, and finally the shell variable
+ * wins. Only the exact string "true" enables a flag.
+ */
+const resolveDebugFlag = (mode: string, key: string): string => {
+	const fileValue =
+		readDotEnvFile(`.env.${mode}.local`)[key] ??
+		readDotEnvFile(`.env.${mode}`)[key];
+	const effective = process.env[key] ?? fileValue;
+	return effective === "true" ? "true" : "false";
+};
+
 const packageJson = JSON.parse(readFileSync("./package.json", "utf-8"));
 
 /**
@@ -39,9 +83,21 @@ const sentryUploadOptions = {
 
 // NOTE(FIXME(future)): vite.config.tsで関数exportは本来defineConfigするが、WXTでラップして使う以上WXT前提の関数となっている。WXTを剥がす場合気をつける。
 export default (configEnv: WxtConfigEnv) => {
+	// Normalize the local-only diagnostics flags at build time: only the exact
+	// string "true" (from .env.<mode> or the shell) enables a diagnostic.
+	// The compiled bundle therefore ever contains the literals "true"/"false",
+	// never the flag's raw value, so store packages are byte-identical no matter
+	// which (unset/true/false/fictional) value was passed.
+	const debugFlagDefine = (key: string) => ({
+		[`import.meta.env.${key}`]: JSON.stringify(
+			resolveDebugFlag(configEnv.mode, key),
+		),
+	});
 	return {
 		define: {
 			__APP_VERSION__: JSON.stringify(packageJson.version),
+			...debugFlagDefine("VITE_DEBUG_YT_EVENTS"),
+			...debugFlagDefine("VITE_DEBUG_STATE_LOG"),
 		},
 		build: {
 			sourcemap: true, // Source map generation must be turned on (for Sentry)

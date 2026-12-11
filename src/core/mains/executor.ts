@@ -55,9 +55,8 @@ export class Executor {
 			return;
 		}
 		// FIXME: implement the storage driven
-		await initializeDebugMode().then((unwatch) => {
-			this.__registeredEffects.push([unwatch]);
-		});
+		const { unwatch, dispose: disposeDebugMode } = await initializeDebugMode();
+		this.__registeredEffects.push([unwatch, disposeDebugMode]);
 		await this.stateDriven.setup();
 		await this.mainWorldBridge.init();
 		await this.setupEffects();

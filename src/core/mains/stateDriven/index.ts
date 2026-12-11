@@ -1,9 +1,3 @@
-import { snapshot, subscribe } from "valtio/vanilla";
-import {
-	behaviorState,
-	operationState,
-	siteMetaState,
-} from "@/core/repositories/contentScript.repository.js";
 import { reflectFunctionality } from "./__reflectFunctionality__.js";
 import { behaviorDriven } from "./behaviorStateDriven.js";
 import { oypbEnableDriven } from "./operationStateDriven.js";
@@ -15,7 +9,6 @@ import {
 export class StateDriven {
 	public async setup() {
 		logger.debug("Start StateDriven setup.");
-		this.debugState();
 		this.start();
 		logger.debug("Done StateDriven setup.", {
 			cleanupFunctions: this.#cleanupFunctions,
@@ -38,28 +31,6 @@ export class StateDriven {
 		];
 
 		this.subscriveDrivens(drivens);
-	}
-
-	private debugState() {
-		if (import.meta.env.VITE_DEBUG_STATE_LOG === "true") {
-			this.subscriveDrivens([
-				() =>
-					subscribe(siteMetaState, (op) => {
-						const s = snapshot(siteMetaState);
-						logger.debug("siteMetaState is mutated", s, op);
-					}),
-				() =>
-					subscribe(behaviorState, (op) => {
-						const s = snapshot(behaviorState);
-						logger.debug("behaviorState is mutated", s, op);
-					}),
-				() =>
-					subscribe(operationState, (op) => {
-						const s = snapshot(operationState);
-						logger.debug("operationState is mutated", s, op);
-					}),
-			]);
-		}
 	}
 
 	#cleanupFunctions: (() => void)[] = [];

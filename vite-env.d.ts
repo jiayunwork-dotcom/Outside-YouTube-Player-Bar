@@ -9,10 +9,22 @@
  */
 interface ImportMetaEnv {
 	/**
-	 * @defineAt .env.development
-	 * @property "true" | "false"
+	 * Local-only development flag for YouTube event diagnostics.
+	 *
+	 * @defineAt .env.development or the shell environment
+	 * @property only the exact string "true" enables the diagnostic; unset,
+	 *           "false" and any other non-empty string keep it disabled
 	 */
-	readonly VITE_DEBUG_STATE_LOG: string;
+	readonly VITE_DEBUG_YT_EVENTS?: string;
+
+	/**
+	 * Local-only development flag for player-state snapshot diagnostics.
+	 *
+	 * @defineAt .env.development or the shell environment
+	 * @property only the exact string "true" enables the diagnostic; unset,
+	 *           "false" and any other non-empty string keep it disabled
+	 */
+	readonly VITE_DEBUG_STATE_LOG?: string;
 
 	/**
 	 * @only vitest

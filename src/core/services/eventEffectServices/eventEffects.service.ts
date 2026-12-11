@@ -8,11 +8,6 @@ import {
 import { applyVideoPlayerModeToSiteMeta } from "@/core/services/siteMetaServices/index.js";
 import { setNavigationState } from "@/core/usecases/siteMetaState.usecase.js";
 import { createEventEffect, type EventEffect } from "./libs/eventEffect.js";
-import { YT_EVENTS } from "./libs/YT_EVENTS.js";
-
-const __DEBUG_YT_EVENTS = createEventEffect(YT_EVENTS, (key) => (event) => {
-	logger.withTag("YT_EVENT").log(key, event);
-});
 
 /**
  * TODO(future): when compatible with Firefox, use navigation-API. Or change implement to the background messaging. https://stackoverflow.com/questions/34077641/how-to-detect-page-navigation-on-youtube-and-modify-its-appearance-seamlessly/45956628#45956628
@@ -115,9 +110,6 @@ export const setupEventEffects = async () => {
 		videoLoadedEffect.observe(),
 		...(await moviePlayerHoverEffect()).map((effect) => effect.observe()),
 		...(await moviePlayerMousemoveEffect()).map((effect) => effect.observe()),
-		...(import.meta.env.VITE_DEBUG_YT_EVENTS === "true"
-			? [__DEBUG_YT_EVENTS.observe()]
-			: []),
 	]);
 	return effects;
 };
